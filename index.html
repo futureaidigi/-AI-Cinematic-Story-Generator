@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101321"><title>AI Cinematic Story Generator</title>
+<style>
+:root{color-scheme:dark;--bg:#101321;--panel:#191f33;--line:#303951;--text:#f4f5fb;--muted:#aab3c7;--accent:#9b8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202849,var(--bg) 55%);color:var(--text);font:16px/1.5 system-ui, sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px 60px}.hero{padding:20px 0 14px}h1{font-size:clamp(28px,6vw,46px);line-height:1.08;margin:8px 0 12px}.sub,.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #6357a8;color:#d8d1ff;border-radius:999px;padding:4px 10px;font-size:12px}
+.panel{background:#191f33eF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 14px 40px #0003}
+label{display:block;font-weight:650;margin:14px 0 6px}input,textarea,select{width:100%;border:1px solid #3b4662;background:#101729;color:var(--text);padding:12px;border-radius:10px;font:inherit}textarea{min-height:92px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{border:0;border-radius:11px;padding:12px 16px;font:700 15px system-ui;cursor:pointer;background:var(--accent);color:#101321}button.secondary{background:#2b3550;color:var(--text);border:1px solid #45516e}
+#output{display:none}.scene{padding:12px 0;border-bottom:1px solid var(--line)}.scene:last-child{border:0}.scene b{color:#d8d1ff}.notice{font-size:13px;color:#f4dca4;background:#3b3020;border:1px solid #68502c;padding:12px;border-radius:10px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:18px 13px 45px}.panel{padding:15px}}
+</style></head>
+<body><main>
+<header class="hero"><span class="pill">OPEN-SOURCE · FREE STORY PLANNER</span><h1>AI Cinematic<br>Story Generator</h1><p class="sub">Plan a character-consistent 3-minute cinematic story from your Android phone. Export a 36-shot prompt pack for a compatible video workflow.</p></header>
+<section class="panel">
+<div class="notice">This version creates a storyboard and prompt JSON. It does not render video yet. Actual AI video generation needs a GPU backend such as ComfyUI; free GPU access is not guaranteed.</div>
+<label for="title">Story title</label><input id="title" value="The Last Light">
+<label for="plot">Story idea / plot</label><textarea id="plot">A lone young engineer discovers a mysterious signal beneath an abandoned city and must decide whether to save the world or reveal a dangerous truth.</textarea>
+<label for="character">Main character reference description (keep this exact across scenes)</label><textarea id="character">A 28-year-old South Asian man, athletic build, short wavy black hair, light stubble, wearing a weathered charcoal jacket, dark shirt and a small silver pendant. Preserve the same face, hairstyle, age and outfit in every shot.</textarea>
+<div class="grid"><div><label for="genre">Genre</label><select id="genre"><option>Cinematic sci-fi thriller</option><option>Romantic drama</option><option>Fantasy adventure</option><option>Horror mystery</option><option>Emotional drama</option><option>Action thriller</option></select></div><div><label for="look">Visual style</label><select id="look"><option>Photorealistic live-action, cinematic 4K</option><option>Stylized 3D animation</option><option>Anime cinematic</option><option>Documentary realism</option></select></div></div>
+<label for="setting">World / location</label><input id="setting" value="A vast abandoned futuristic city at blue hour, rain-soaked streets, distant towers and practical atmospheric lighting">
+<label for="dialogue">Dialogue / language (optional)</label><input id="dialogue" value="Minimal dialogue, Tamil">
+<div class="actions"><button id="generate">Generate 36-scene storyboard</button><button class="secondary" id="download" disabled>Download JSON</button></div>
+</section>
+<section class="panel" id="output"><h2>Storyboard · 180 seconds</h2><p class="muted" id="summary"></p><div id="scenes"></div></section>
+<p class="muted">Made for a mobile-first workflow. Never paste GitHub tokens, private API keys or passwords into this page.</p>
+</main>
+<script>
+const beats=[
+["Establishing world","Wide aerial view introduces the world, scale and atmosphere."],
+["A sign of danger","A subtle environmental detail hints that something is wrong."],
+["The protagonist appears","Introduce the hero naturally within the environment."],
+["A strange discovery","The hero notices an unexplained object, signal or event."],
+["First reaction","Show a restrained, believable emotional reaction."],
+["The mystery deepens","Reveal a new clue that changes the hero's understanding."],
+["The call to act","The hero makes a clear decision and moves toward the goal."],
+["Entering danger","Follow the hero into a visually distinct location."],
+["A threatening presence","Suggest the antagonist or danger without revealing everything."],
+["Obstacle","A physical or emotional barrier blocks the hero."],
+["Close character moment","A close-up communicates fear, resolve or doubt."],
+["Unexpected clue","A new piece of information raises the stakes."],
+["The world shifts","A large visual event changes the environment."],
+["Pursuit begins","Dynamic movement creates urgency."],
+["Narrow escape","The hero narrowly avoids immediate danger."],
+["A moment of silence","Brief pause before the next escalation."],
+["The antagonist revealed","Show the opposing force with a strong visual identity."],
+["Confrontation","The hero and antagonist become aware of each other."],
+["The cost becomes clear","Reveal what failure would mean."],
+["A difficult choice","The hero must choose between two meaningful outcomes."],
+["Plan in motion","The hero commits to a risky plan."],
+["Preparation","Show a purposeful detail that supports the plan."],
+["Approach to the climax","Build tension through composition and movement."],
+["Point of no return","The plan begins and cannot easily be stopped."],
+["Climactic collision","The central forces collide in a clear readable action."],
+["The unexpected turn","A reveal reverses the audience's expectations."],
+["Hero under pressure","The hero faces the greatest personal cost."],
+["Final decision","The hero makes the defining choice."],
+["Climax resolves","Show the immediate consequence of that choice."],
+["Aftermath","Let the emotional result register."],
+["A changed world","Reveal how the world has been altered."],
+["Character resolution","Give the hero a meaningful final character moment."],
+["A lingering mystery","Introduce one final unanswered detail."],
+["Final visual reveal","A memorable image reframes the story."],
+["Closing movement","A slow cinematic move brings the story to its end."],
+["Final frame","End on a strong composed image with room for a title."]
+];
+let last=null;
+function val(id){return document.getElementById(id).value.trim()}
+function build(){
+ const title=val('title')||'Untitled Story',plot=val('plot'),char=val('character'),genre=val('genre'),look=val('look'),setting=val('setting'),dialogue=val('dialogue');
+ const scenes=beats.map((b,i)=>({scene:i+1,start_seconds:i*5,end_seconds:(i+1)*5,duration_seconds:5,beat:b[0],description:b[1],prompt:`${look}. ${genre}. ${setting}. ${b[1]} ${plot} Main character: ${char} Maintain exact character identity, face, hair, age and costume continuity. Consistent geography, realistic body motion, natural physics, coherent lighting, cinematic composition, detailed environment, no flicker, no morphing, no duplicate people, no subtitles, no watermark. Shot ${i+1} of 36; visual continuity with the preceding shot.`,negative_prompt:"face drift, identity change, costume change, extra limbs, deformed hands, flicker, jitter, morphing, duplicate character, unreadable text, watermark, low resolution",dialogue_note:dialogue||"No dialogue"}));
+ last={project:"AI Cinematic Story Generator",title, total_duration_seconds:180,scene_count:36,clip_duration_seconds:5,genre,visual_style:look,character_reference:char,world:setting,story_idea:plot,scenes,backend_note:"Prompt pack only. Import/adapt prompts into a compatible ComfyUI workflow; video rendering is not implemented in this starter."};
+ document.getElementById('summary').textContent=title+' · 36 scenes · 5 seconds each · 180 seconds total';
+ document.getElementById('scenes').innerHTML=scenes.map(s=>'<div class="scene"><b>Scene '+String(s.scene).padStart(2,'0')+' · '+s.start_seconds+'–'+s.end_seconds+'s · '+s.beat+'</b><p>'+s.description+'</p><details><summary>View AI prompt</summary><p class="muted"></p></details></div>').join('');
+ [...document.querySelectorAll('details')].forEach((d,i)=>d.querySelector('p').textContent=scenes[i].prompt);
+ document.getElementById('output').style.display='block';document.getElementById('download').disabled=false;
+ document.getElementById('output').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('generate').addEventListener('click',build);
+document.getElementById('download').addEventListener('click',()=>{if(!last)return;const blob=new Blob([JSON.stringify(last,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='storyboard-prompts.json';a.click();URL.revokeObjectURL(a.href)});
+</script></body></html>
