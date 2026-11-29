@@ -17,12 +17,12 @@ label{display:block;font-weight:650;margin:14px 0 6px}input,textarea,select{widt
 <header class="hero"><span class="pill">OPEN-SOURCE · FREE STORY PLANNER</span><h1>AI Cinematic<br>Story Generator</h1><p class="sub">Plan a character-consistent 3-minute cinematic story from your Android phone. Export a 36-shot prompt pack for a compatible video workflow.</p></header>
 <section class="panel">
 <div class="notice">This version creates a storyboard and prompt JSON. It does not render video yet. Actual AI video generation needs a GPU backend such as ComfyUI; free GPU access is not guaranteed.</div>
-<label for="title">Story title</label><input id="title" value="The Last Light">
-<label for="plot">Story idea / plot</label><textarea id="plot">A lone young engineer discovers a mysterious signal beneath an abandoned city and must decide whether to save the world or reveal a dangerous truth.</textarea>
-<label for="character">Main character reference description (keep this exact across scenes)</label><textarea id="character">A 28-year-old South Asian man, athletic build, short wavy black hair, light stubble, wearing a weathered charcoal jacket, dark shirt and a small silver pendant. Preserve the same face, hairstyle, age and outfit in every shot.</textarea>
-<div class="grid"><div><label for="genre">Genre</label><select id="genre"><option>Cinematic sci-fi thriller</option><option>Romantic drama</option><option>Fantasy adventure</option><option>Horror mystery</option><option>Emotional drama</option><option>Action thriller</option></select></div><div><label for="look">Visual style</label><select id="look"><option>Photorealistic live-action, cinematic 4K</option><option>Stylized 3D animation</option><option>Anime cinematic</option><option>Documentary realism</option></select></div></div>
-<label for="setting">World / location</label><input id="setting" value="A vast abandoned futuristic city at blue hour, rain-soaked streets, distant towers and practical atmospheric lighting">
-<label for="dialogue">Dialogue / language (optional)</label><input id="dialogue" value="Minimal dialogue, Tamil">
+<label for="title">Story title</label><input id="title" value="Make a Tuesday Feel Like June">
+<label for="plot">Story idea / plot</label><textarea id="plot">On an ordinary Tuesday, two young adults cross paths in a sunlit city. A small unexpected moment turns the day into a warm romantic adventure: coffee, playful laughter, a spontaneous walk, sharing one pair of earphones, an acoustic guitar by the seaside, and a golden-hour beach moment. They slowly realise that love is not about a perfect date but about making an ordinary day feel unforgettable. End with a tender, hopeful image of them walking together into the sunset. Keep the story joyful, intimate, natural and visually connected to a feel-good romantic pop song.</textarea>
+<label for="character">Main character reference description (keep this exact across scenes)</label><textarea id="character">Lead 1: a 27-year-old man with warm medium-brown skin, short neatly styled dark hair, clean subtle stubble, wearing a cream linen shirt with sleeves rolled up, light beige trousers and simple white sneakers. Lead 2: a 26-year-old woman with warm medium skin, long dark wavy hair, wearing a soft peach-pink summer dress and white sneakers. Keep both faces, ages, hairstyles, body proportions and outfits exactly consistent in every scene. Natural expressions and realistic chemistry; no exaggerated posing.</textarea>
+<div class="grid"><div><label for="genre">Genre</label><select id="genre"><option selected>Feel-good romantic pop music video</option><option>Cinematic sci-fi thriller</option><option>Romantic drama</option><option>Fantasy adventure</option><option>Horror mystery</option><option>Emotional drama</option><option>Action thriller</option></select></div><div><label for="look">Visual style</label><select id="look"><option>Photorealistic live-action, cinematic 4K</option><option>Stylized 3D animation</option><option>Anime cinematic</option><option>Documentary realism</option></select></div></div>
+<label for="setting">World / location</label><input id="setting" value="A beautiful coastal city in late spring and early summer: sunlit café streets, flower-lined lanes, a seaside promenade, warm beach picnic with an acoustic guitar, golden-hour ocean sunset. Warm peach, rose-pink and honey-gold palette; soft natural sunlight and cinematic 35mm film look.">
+<label for="dialogue">Dialogue / language (optional)</label><input id="dialogue" value="No spoken dialogue; tell the story through expressions, gestures and music">
 <div class="actions"><button id="generate">Generate 36-scene storyboard</button><button class="secondary" id="download" disabled>Download JSON</button></div>
 </section>
 <section class="panel" id="output"><h2>Storyboard · 180 seconds</h2><p class="muted" id="summary"></p><div id="scenes"></div></section>
@@ -30,42 +30,42 @@ label{display:block;font-weight:650;margin:14px 0 6px}input,textarea,select{widt
 </main>
 <script>
 const beats=[
-["Establishing world","Wide aerial view introduces the world, scale and atmosphere."],
-["A sign of danger","A subtle environmental detail hints that something is wrong."],
-["The protagonist appears","Introduce the hero naturally within the environment."],
-["A strange discovery","The hero notices an unexplained object, signal or event."],
-["First reaction","Show a restrained, believable emotional reaction."],
-["The mystery deepens","Reveal a new clue that changes the hero's understanding."],
-["The call to act","The hero makes a clear decision and moves toward the goal."],
-["Entering danger","Follow the hero into a visually distinct location."],
-["A threatening presence","Suggest the antagonist or danger without revealing everything."],
-["Obstacle","A physical or emotional barrier blocks the hero."],
-["Close character moment","A close-up communicates fear, resolve or doubt."],
-["Unexpected clue","A new piece of information raises the stakes."],
-["The world shifts","A large visual event changes the environment."],
-["Pursuit begins","Dynamic movement creates urgency."],
-["Narrow escape","The hero narrowly avoids immediate danger."],
-["A moment of silence","Brief pause before the next escalation."],
-["The antagonist revealed","Show the opposing force with a strong visual identity."],
-["Confrontation","The hero and antagonist become aware of each other."],
-["The cost becomes clear","Reveal what failure would mean."],
-["A difficult choice","The hero must choose between two meaningful outcomes."],
-["Plan in motion","The hero commits to a risky plan."],
-["Preparation","Show a purposeful detail that supports the plan."],
-["Approach to the climax","Build tension through composition and movement."],
-["Point of no return","The plan begins and cannot easily be stopped."],
-["Climactic collision","The central forces collide in a clear readable action."],
-["The unexpected turn","A reveal reverses the audience's expectations."],
-["Hero under pressure","The hero faces the greatest personal cost."],
-["Final decision","The hero makes the defining choice."],
-["Climax resolves","Show the immediate consequence of that choice."],
-["Aftermath","Let the emotional result register."],
-["A changed world","Reveal how the world has been altered."],
-["Character resolution","Give the hero a meaningful final character moment."],
-["A lingering mystery","Introduce one final unanswered detail."],
-["Final visual reveal","A memorable image reframes the story."],
-["Closing movement","A slow cinematic move brings the story to its end."],
-["Final frame","End on a strong composed image with room for a title."]
+["A Tuesday morning","A bright, peaceful city morning; sunlight spills into a charming street café."],
+["A little spark","The two leads notice each other briefly in a natural, unforced moment."],
+["The first smile","A warm shared smile turns an ordinary moment into something special."],
+["Coffee together","They sit at a sunlit café table, relaxed and curious about each other."],
+["A playful moment","A small funny mishap makes them laugh together."],
+["Walking side by side","They stroll through a flower-lined street in soft afternoon light."],
+["Getting to know you","Close-ups of genuine expressions as they discover shared interests."],
+["A shared song","They listen to music together using one pair of earphones."],
+["The city feels brighter","A lively montage of colourful streets, sunlight and happy little discoveries."],
+["A spontaneous detour","They leave the usual route and explore a beautiful hidden lane."],
+["A gentle connection","A quiet glance shows their growing affection without words."],
+["The afternoon breeze","Their clothes and hair move naturally in a soft coastal breeze."],
+["Towards the sea","They arrive at a sunlit seaside promenade with sparkling water."],
+["Barefoot laughter","They playfully walk along the wet sand, leaving footprints."],
+["A small surprise","One lead reveals a simple thoughtful surprise for the other."],
+["Acoustic guitar moment","A warm beach picnic; an acoustic guitar rests beside them."],
+["Golden-hour glow","The sunset paints the sky peach, rose and honey gold around the couple."],
+["Dancing without a plan","They sway and dance playfully on the beach, carefree and smiling."],
+["A close quiet moment","A tender close-up captures affection and comfort."],
+["The almost-confession","One lead hesitates, then looks into the other's eyes with hopeful emotion."],
+["A hand reaches out","Their hands slowly meet in a natural, delicate gesture."],
+["The world slows down","A dreamy slow-motion moment with ocean breeze and glowing sunlight."],
+["A perfect little Tuesday","A joyful montage recalls the small moments that made the day special."],
+["The sky turns to gold","Wide cinematic shot of the couple together against the glowing horizon."],
+["A heartfelt embrace","They share a warm, genuine embrace as the sun lowers."],
+["Laughter in the sunset","A candid laugh breaks the emotion and keeps the mood light."],
+["One last walk","They walk hand in hand along the shoreline, seen from behind."],
+["A promise in a glance","They exchange a hopeful look, suggesting the beginning of something lasting."],
+["The brightest ordinary day","A wide shot makes the simple beach scene feel magical and memorable."],
+["Twilight colours","Soft blue twilight blends with the last warm light over the sea."],
+["Together in the frame","The couple sit close, watching the waves in peaceful silence."],
+["A little more than yesterday","A gentle close-up shows relaxed happiness and growing trust."],
+["The final chorus feeling","A joyful, uplifting wide shot of them walking toward the glowing horizon."],
+["A memory to keep","A cinematic detail of their footprints beside the fading tide."],
+["June in the heart","They turn toward each other and smile as the breeze moves around them."],
+["Tuesday feels like June","End on a beautiful, hopeful sunset silhouette of the couple walking together."]
 ];
 let last=null;
 function val(id){return document.getElementById(id).value.trim()}
